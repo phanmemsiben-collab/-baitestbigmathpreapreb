@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Đầu Vào Mầm Non – PreK A & PreK B</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Nunito thân thiện, dễ đọc cho bé & phụ huynh -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tone.js cho hiệu ứng âm thanh -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 50%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .card-shadow {
+            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+        }
+        .opt-btn {
+            transition: all 0.15s ease;
+        }
+        .opt-btn:active {
+            transform: scale(0.97);
+        }
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            #resultScreen { box-shadow: none !important; border: 2px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-12">
+
+    <!-- Thanh tiêu đề -->
+    <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 text-white shadow-lg sticky top-0 z-30 no-print">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-white text-orange-600 font-black w-10 h-10 rounded-2xl flex items-center justify-center text-xl shadow shrink-0">
+                    🌟
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-black leading-tight tracking-wide">PRE-ASSESSMENT TEST</h1>
+                    <p class="text-xs text-amber-50 font-bold">Kiểm tra đánh giá năng lực đầu vào • PreK A & PreK B</p>
+                </div>
+            </div>
+            <button id="soundToggle" class="bg-white/25 hover:bg-white/35 p-2 rounded-xl text-sm font-bold" title="Bật/Tắt âm thanh">
+                <span id="soundIcon">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 mt-5">
+
+        <!-- MÀN HÌNH 1: ĐĂNG KÝ THÔNG TIN HỌC SINH & PHỤ HUYNH -->
+        <section id="introScreen" class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border-4 border-amber-200">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-orange-100 text-orange-700 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full mb-3">
+                    PHIẾU KHẢO SÁT ĐẦU VÀO MẦM NON
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800">Thông Tin Học Sinh & Phụ Huynh</h2>
+                <p class="text-slate-500 font-bold text-sm mt-1">Vui lòng điền đầy đủ thông tin để nhận phiếu điểm & nhận xét gửi Phụ huynh.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">Họ và tên bé <span class="text-red-500">*</span></label>
+                    <input id="studentName" type="text" placeholder="VD: Nguyễn Gia Bảo" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">Năm sinh của bé <span class="text-red-500">*</span></label>
+                    <input id="studentBirthYear" type="number" placeholder="VD: 2021" min="2015" max="2025" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">Họ và tên Phụ huynh <span class="text-red-500">*</span></label>
+                    <input id="parentName" type="text" placeholder="VD: Chị Lan Anh" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">Số điện thoại liên hệ <span class="text-red-500">*</span></label>
+                    <input id="parentPhone" type="tel" placeholder="VD: 0912 345 678" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none font-bold">
+                </div>
+            </div>
+
+            <!-- Chọn cấp độ bài test -->
+            <div class="mb-6">
+                <label class="block text-xs font-extrabold text-slate-600 uppercase mb-2 text-center">Chọn bài kiểm tra đầu vào</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="selectLevel('prekA')" id="lvl-prekA" class="border-4 border-orange-500 bg-orange-50 rounded-2xl p-4 text-left transition">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-black text-lg text-orange-700">🎈 TEST PreK A</span>
+                            <span class="text-xs font-extrabold bg-orange-200 text-orange-900 px-2.5 py-0.5 rounded-full">10 câu</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-600">Nhận biết hình, chất liệu, to/nhỏ, dài/ngắn, vị trí, đếm 0–12, quy luật.</p>
+                    </button>
+                    <button type="button" onclick="selectLevel('prekB')" id="lvl-prekB" class="border-4 border-slate-200 bg-white hover:bg-sky-50 rounded-2xl p-4 text-left transition">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-black text-lg text-sky-700">🚀 TEST PreK B</span>
+                            <span class="text-xs font-extrabold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">10 câu</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-600">Số 0–20, đếm ngược, số liền trước/sau, chia đều 2 & 4 phần, đo thước.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thông báo lỗi (không dùng alert) -->
+            <div id="formError" class="hidden mb-4 bg-rose-50 border-2 border-rose-200 text-rose-700 font-bold text-sm px-4 py-3 rounded-xl text-center"></div>
+
+            <button onclick="startTest()" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-lg sm:text-xl py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0">
+                ▶️ BẮT ĐẦU BÀI TEST
+            </button>
+        </section>
+
+        <!-- MÀN HÌNH 2: LÀM BÀI TEST -->
+        <main id="quizScreen" class="hidden space-y-5">
+            <!-- Thanh tiến độ -->
+            <div class="bg-white rounded-2xl p-4 card-shadow border-2 border-amber-200 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-slate-500 uppercase" id="quizLevelLabel">TEST PreK A</div>
+                    <div class="font-black text-slate-800 text-sm sm:text-base" id="quizStudentLabel">Bé: ...</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs font-extrabold text-orange-600">Câu <span id="qIndexText">1</span> / <span id="qTotalText">10</span></div>
+                    <div class="w-28 sm:w-40 h-2.5 bg-slate-100 rounded-full overflow-hidden mt-1">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thẻ câu hỏi -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border-4 border-sky-200">
+                <span id="qSkillBadge" class="inline-block bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full mb-3 uppercase">
+                    Kỹ năng
+                </span>
+                <h3 id="qTitleEn" class="text-base sm:text-lg font-extrabold text-slate-800 leading-snug"></h3>
+                <p id="qTitleVi" class="text-sm sm:text-base font-bold text-orange-600 mt-1 mb-4"></p>
+
+                <!-- Khu vực hình minh họa trực quan SVG / Emoji -->
+                <div id="qVisual" class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-4 mb-5 flex items-center justify-center min-h-[120px]"></div>
+
+                <!-- Các đáp án lựa chọn -->
+                <div id="qOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+                <!-- Nút điều hướng -->
+                <div class="flex items-center justify-between gap-3 pt-3 border-t-2 border-slate-100">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+                        ⬅ Câu trước
+                    </button>
+                    <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-black text-sm shadow">
+                        Câu tiếp ➡
+                    </button>
+                    <button id="submitBtn" onclick="finishTest()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow">
+                        ✅ Hoàn thành & Chấm điểm
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- MÀN HÌNH 3: KẾT QUẢ & NHẬN XÉT GỬI PHỤ HUYNH -->
+        <section id="resultScreen" class="hidden bg-white rounded-3xl p-6 sm:p-8 card-shadow border-4 border-emerald-400">
+            <div class="text-center border-b-2 border-slate-100 pb-5 mb-6">
+                <div class="text-5xl mb-2" id="resEmoji">🏆</div>
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                    BÁO CÁO KẾT QUẢ TEST ĐẦU VÀO
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800" id="resTitle">KẾT QUẢ ĐÁNH GIÁ</h2>
+                <p class="text-slate-500 font-bold text-sm mt-1" id="resDate"></p>
+            </div>
+
+            <!-- Thông tin học sinh & PH -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-6 text-sm">
+                <div><span class="text-slate-500 font-bold">Học sinh:</span> <strong id="resStudentName" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-500 font-bold">Năm sinh:</span> <strong id="resBirthYear" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-500 font-bold">Phụ huynh:</span> <strong id="resParentName" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-500 font-bold">Số điện thoại:</span> <strong id="resParentPhone" class="text-slate-800"></strong></div>
+                <div class="sm:col-span-2"><span class="text-slate-500 font-bold">Bài đánh giá:</span> <strong id="resLevelName" class="text-orange-600"></strong></div>
+            </div>
+
+            <!-- Điểm số tổng quan -->
+            <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+                <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4">
+                    <div class="text-xs font-extrabold text-orange-800 uppercase">Tổng điểm</div>
+                    <div class="text-3xl font-black text-orange-600 mt-1"><span id="resScore100">0</span><span class="text-sm text-orange-400">/100</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs font-extrabold text-emerald-800 uppercase">Số câu đúng</div>
+                    <div class="text-3xl font-black text-emerald-600 mt-1" id="resCorrectRatio">0/10</div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                    <div class="text-xs font-extrabold text-sky-800 uppercase">Xếp loại</div>
+                    <div class="text-lg sm:text-xl font-black text-sky-700 mt-2" id="resRank">-</div>
+                </div>
+            </div>
+
+            <!-- Nhận xét tự động gửi PH -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 mb-6">
+                <h3 class="font-black text-amber-900 text-base mb-2 flex items-center gap-2">
+                    📝 NHẬN XÉT & ĐỀ XUẤT LỘ TRÌNH GỬI PHỤ HUYNH
+                </h3>
+                <p id="resComment" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-3"></p>
+                <div class="text-xs sm:text-sm font-bold text-slate-600 space-y-1">
+                    <div>✅ <strong>Điểm mạnh:</strong> <span id="resStrengths" class="text-emerald-700"></span></div>
+                    <div>💡 <strong>Cần rèn thêm:</strong> <span id="resWeaknesses" class="text-rose-700"></span></div>
+                </div>
+            </div>
+
+            <!-- Chi tiết từng câu -->
+            <div class="mb-6">
+                <h3 class="font-black text-slate-800 text-base mb-3">📊 Chi tiết bài làm</h3>
+                <div id="resDetails" class="space-y-2 text-xs sm:text-sm"></div>
+            </div>
+
+            <!-- Thông báo copy thành công -->
+            <div id="copyToast" class="hidden mb-4 bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-sm px-4 py-2.5 rounded-xl text-center">
+                ✅ Đã sao chép báo cáo! Thầy/cô dán (Paste) vào Zalo để gửi Phụ huynh nhé.
+            </div>
+
+            <!-- Các nút hành động -->
+            <div class="flex flex-wrap gap-3 justify-center no-print">
+                <button onclick="copyReportForParent()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 px-6 rounded-2xl shadow">
+                    📋 Sao chép báo cáo gửi PH
+                </button>
+                <button onclick="window.print()" class="bg-sky-500 hover:bg-sky-600 text-white font-black py-3 px-6 rounded-2xl shadow">
+                    🖨️ In phiếu kết quả
+                </button>
+                <button onclick="resetAll()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-black py-3 px-6 rounded-2xl">
+                    🔄 Test học sinh khác
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. ÂM THANH (TONE.JS) - MỞ KHÓA SẴN CHO ĐIỆN THOẠI (IOS / ANDROID)
+           ===================================================================== */
+        let soundEnabled = true;
+        let synth = null;
+
+        async function unlockAudio() {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                await Tone.start();
+                if (Tone.context.state === 'suspended') await Tone.context.resume();
+                if (!synth) {
+                    synth = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.3 }
+                    }).toDestination();
+                }
+            } catch (e) {}
+        }
+        document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+        document.addEventListener('click', unlockAudio, { once: true });
+
+        document.getElementById('soundToggle').addEventListener('click', async () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) { await unlockAudio(); playSound('click'); }
+        });
+
+        async function playSound(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                await unlockAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'click') synth.triggerAttackRelease('A5', '32n', now);
+                else if (type === 'win') ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => synth.triggerAttackRelease(n, '8n', now + i * 0.12));
+            } catch (e) {}
+        }
+
+        /* =====================================================================
+           2. NGÂN HÀNG CÂU HỎI TEST PreK A & PreK B (BÁM SÁT PDF)
+           ===================================================================== */
+        const testData = {
+            prekA: {
+                name: "PreK A (Khảo sát nhận thức & tư duy cơ bản)",
+                questions: [
+                    {
+                        skill: "Nhận biết hình học",
+                        en: "Which shape is a TRIANGLE on the robot's head?",
+                        vi: "Bộ phận nào trên đầu robot có dạng HÌNH TAM GIÁC?",
+                        visual: `<svg viewBox="0 0 180 150" class="w-40 h-32"><polygon points="90,10 25,65 155,65" fill="#fef08a" stroke="#1e293b" stroke-width="4"/><rect x="25" y="65" width="130" height="75" fill="#e2e8f0" stroke="#1e293b" stroke-width="4"/><circle cx="60" cy="95" r="16" fill="#93c5fd" stroke="#1e293b" stroke-width="3"/><circle cx="120" cy="95" r="16" fill="#93c5fd" stroke="#1e293b" stroke-width="3"/><polygon points="75,115 105,115 90,135" fill="#fca5a5" stroke="#1e293b" stroke-width="3"/></svg>`,
+                        opts: ["Chiếc mũ & mũi robot", "Hai con mắt robot", "Khuôn mặt hình chữ nhật", "Không có hình tam giác"],
+                        ans: 0
+                    },
+                    {
+                        skill: "Phân loại chất liệu",
+                        en: "Which object is made of PLASTIC (Nhựa)?",
+                        vi: "Đồ vật nào dưới đây được làm từ NHỰA (Plastic)?",
+                        visual: `<div class="flex gap-8 text-5xl"><span>📚</span><span>🛴</span><span>🪑</span></div>`,
+                        opts: ["Quyển sách (Paper)", "Xe lắc đồ chơi (Plastic)", "Cái bàn gỗ (Wood)", "Cả ba đều bằng giấy"],
+                        ans: 1
+                    },
+                    {
+                        skill: "So sánh kích thước",
+                        en: "Which fruit is BIGGER?",
+                        vi: "Quả nào LỚN HƠN?",
+                        visual: `<div class="flex items-end gap-8"><span class="text-7xl">🍉</span><span class="text-4xl">🍒</span></div>`,
+                        opts: ["Quả dưa hấu (Watermelon)", "Quả anh đào (Cherry)", "Hai quả bằng nhau", "Không xác định"],
+                        ans: 0
+                    },
+                    {
+                        skill: "So sánh độ dài",
+                        en: "Which pencil is LONGER?",
+                        vi: "Cây bút chì nào DÀI HƠN?",
+                        visual: `<div class="space-y-3 w-full max-w-xs"><div class="flex items-center gap-2"><span class="font-black text-sm">A:</span><div class="h-5 bg-amber-400 rounded-r-full border-2 border-slate-700 w-56"></div></div><div class="flex items-center gap-2"><span class="font-black text-sm">B:</span><div class="h-5 bg-sky-400 rounded-r-full border-2 border-slate-700 w-28"></div></div></div>`,
+                        opts: ["Cây bút A (Vàng)", "Cây bút B (Xanh)", "Hai cây dài bằng nhau", "Cả hai đều ngắn"],
+                        ans: 0
+                    },
+                    {
+                        skill: "Nhận dạng hình chữ nhật",
+                        en: "Which object has a RECTANGULAR shape?",
+                        vi: "Vật nào có dạng HÌNH CHỮ NHẬT?",
+                        visual: `<div class="flex gap-6 items-center text-5xl"><span>⚠️</span><span>🎁</span><span>🕐</span></div>`,
+                        opts: ["Biển báo tam giác ⚠️", "Hộp quà hồng 🎁", "Đồng hồ vuông 🕐", "Quả cam tròn 🍊"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Tìm hình khác biệt",
+                        en: "Which shape is DIFFERENT in the group?",
+                        vi: "Hình nào KHÁC BIỆT trong nhóm dưới đây?",
+                        visual: `<div class="flex gap-5 text-5xl"><span>🔺</span><span>🔺</span><span>⭐</span><span>🔺</span></div>`,
+                        opts: ["Hình tam giác 🔺", "Hình ngôi sao ⭐", "Cả bốn đều giống nhau", "Không có hình khác biệt"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Vị trí trong không gian",
+                        en: "Which object is ON the cabinet?",
+                        vi: "Vật nào nằm Ở TRÊN cái tủ?",
+                        visual: `<div class="flex items-end gap-6"><div class="flex flex-col items-center"><span class="text-5xl">💡</span><span class="text-5xl">🗄️</span></div><span class="text-5xl">⚽</span></div>`,
+                        opts: ["Cái đèn (ON the cabinet)", "Quả bóng (Beside)", "Cái tủ (Cabinet)", "Không có vật nào"],
+                        ans: 0
+                    },
+                    {
+                        skill: "Đếm số lượng (0–12)",
+                        en: "Count the seals. How many seals are there?",
+                        vi: "Bé đếm xem có tất cả bao nhiêu con hải cẩu?",
+                        visual: `<div class="flex gap-4 text-6xl"><span>🦭</span><span>🦭</span><span>🦭</span></div>`,
+                        opts: ["2 con", "3 con", "4 con", "5 con"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Đếm cách 2",
+                        en: "Count the duck's legs by 2s (3 ducks). How many legs in total?",
+                        vi: "Có 3 chú vịt (mỗi chú 2 chân). Bé đếm CÁCH 2 xem có tất cả bao nhiêu chân?",
+                        visual: `<div class="flex gap-5 text-5xl"><span>🦆</span><span>🦆</span><span>🦆</span></div>`,
+                        opts: ["4 chân", "5 chân", "6 chân", "8 chân"],
+                        ans: 2
+                    },
+                    {
+                        skill: "Quy luật dãy hình",
+                        en: "What comes NEXT in the pattern?",
+                        vi: "Hình TIẾP THEO của dãy quy luật là quả gì?",
+                        visual: `<div class="flex items-center gap-2 text-4xl sm:text-5xl"><span>🍎</span><span>🍊</span><span>🍇</span><span>🍎</span><span>🍊</span><span class="border-2 border-dashed border-orange-500 rounded-xl px-2 text-orange-500">?</span></div>`,
+                        opts: ["Quả táo 🍎", "Quả cam 🍊", "Chùm nho 🍇", "Quả dưa hấu 🍉"],
+                        ans: 2
+                    }
+                ]
+            },
+            prekB: {
+                name: "PreK B (Khảo sát số 0–20, chia đều & đo lường)",
+                questions: [
+                    {
+                        skill: "Đếm xuôi (0–20)",
+                        en: "Fill in the missing numbers: 9, __, 11, __, __, 14",
+                        vi: "Bé đếm xuôi và chọn các số còn thiếu vào ô trống:",
+                        visual: `<div class="flex flex-wrap gap-2 text-xl font-black"><span class="bg-white border-2 border-slate-300 px-3 py-2 rounded-xl">9</span><span class="bg-orange-100 border-2 border-orange-400 px-3 py-2 rounded-xl text-orange-600">?</span><span class="bg-white border-2 border-slate-300 px-3 py-2 rounded-xl">11</span><span class="bg-orange-100 border-2 border-orange-400 px-3 py-2 rounded-xl text-orange-600">?</span><span class="bg-orange-100 border-2 border-orange-400 px-3 py-2 rounded-xl text-orange-600">?</span><span class="bg-white border-2 border-slate-300 px-3 py-2 rounded-xl">14</span></div>`,
+                        opts: ["10, 12, 13", "8, 12, 13", "10, 11, 13", "10, 13, 12"],
+                        ans: 0
+                    },
+                    {
+                        skill: "Đếm số lượng (0–20)",
+                        en: "Count the red peppers (5 + 6 + 6). How many are there?",
+                        vi: "Bé đếm số quả ớt chuông đỏ (hàng 1: 5 quả, hàng 2: 6 quả, hàng 3: 6 quả):",
+                        visual: `<div class="text-center space-y-1 text-2xl sm:text-3xl"><div>🫑🫑🫑🫑🫑</div><div>🫑🫑🫑🫑🫑🫑</div><div>🫑🫑🫑🫑🫑🫑</div></div>`,
+                        opts: ["15 quả", "16 quả", "17 quả", "18 quả"],
+                        ans: 2
+                    },
+                    {
+                        skill: "Đếm ngược (20–0)",
+                        en: "Count backward: 19, 18, __, 16, __, __, 13",
+                        vi: "Bé đếm ngược và chọn các số còn thiếu:",
+                        visual: `<div class="flex flex-wrap gap-2 text-lg font-black"><span class="bg-white border-2 px-3 py-1 rounded-xl">19</span><span class="bg-white border-2 px-3 py-1 rounded-xl">18</span><span class="bg-sky-100 border-2 border-sky-400 px-3 py-1 rounded-xl text-sky-700">?</span><span class="bg-white border-2 px-3 py-1 rounded-xl">16</span><span class="bg-sky-100 border-2 border-sky-400 px-3 py-1 rounded-xl text-sky-700">?</span><span class="bg-sky-100 border-2 border-sky-400 px-3 py-1 rounded-xl text-sky-700">?</span><span class="bg-white border-2 px-3 py-1 rounded-xl">13</span></div>`,
+                        opts: ["17, 15, 14", "17, 14, 15", "16, 15, 14", "15, 14, 12"],
+                        ans: 0
+                    },
+                    {
+                        skill: "Đếm ngược cách 2",
+                        en: "Count backward by 2s from 20: 20, __, 16, __, 12, 10",
+                        vi: "Đếm ngược CÁCH 2 từ số 20, điền 2 số còn thiếu:",
+                        visual: `<div class="flex flex-wrap gap-2 text-lg font-black"><span>20</span><span class="text-orange-600">→ ? →</span><span>16</span><span class="text-orange-600">→ ? →</span><span>12 → 10</span></div>`,
+                        opts: ["19 và 15", "18 và 14", "17 và 13", "18 và 15"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Số liền trước / nằm giữa",
+                        en: "Which number is BEFORE 4?",
+                        vi: "Số LIỀN TRƯỚC của số 4 là số nào?",
+                        visual: `<div class="flex items-center gap-3 text-3xl font-black"><span class="w-14 h-14 rounded-full bg-orange-100 border-4 border-orange-400 flex items-center justify-center text-orange-600">?</span><span class="w-14 h-14 rounded-full bg-sky-100 border-4 border-sky-500 flex items-center justify-center text-sky-800">4</span><span class="w-14 h-14 rounded-full bg-slate-100 border-2 border-slate-300 flex items-center justify-center text-slate-600">5</span></div>`,
+                        opts: ["Số 2", "Số 3", "Số 5", "Số 6"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Khoảng cách trên tia số",
+                        en: "Which number is apart from 5 TWO spaces (going forward)?",
+                        vi: "Số nào cách số 5 HAI khoảng (khi đếm tiến lên)?",
+                        visual: `<div class="flex gap-2 text-lg sm:text-2xl font-black"><span class="bg-orange-500 text-white px-3 py-1 rounded-xl">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>`,
+                        opts: ["Số 6", "Số 7", "Số 8", "Số 9"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Sắp xếp dãy số",
+                        en: "Order from SMALLEST to BIGGEST: 9, 4, 10, 1, 5",
+                        vi: "Sắp xếp các số sau theo thứ tự từ BÉ ĐẾN LỚN:",
+                        visual: `<div class="text-2xl sm:text-3xl font-black text-sky-700 tracking-wider">9 , 4 , 10 , 1 , 5</div>`,
+                        opts: ["1, 4, 5, 9, 10", "1, 5, 4, 9, 10", "10, 9, 5, 4, 1", "4, 1, 5, 9, 10"],
+                        ans: 0
+                    },
+                    {
+                        skill: "Chia hình bằng nhau",
+                        en: "Which shape is divided into 2 EQUAL parts?",
+                        vi: "Hình nào được chia thành HAI PHẦN BẰNG NHAU?",
+                        visual: `<div class="flex gap-8 items-center">
+                            <div class="text-center"><svg viewBox="0 0 60 60" class="w-16 h-16"><rect x="5" y="5" width="50" height="50" fill="#fff" stroke="#16a34a" stroke-width="4"/><line x1="5" y1="40" x2="55" y2="40" stroke="#16a34a" stroke-width="3" stroke-dasharray="5,4"/></svg><span class="text-xs font-black">Hình A</span></div>
+                            <div class="text-center"><svg viewBox="0 0 60 60" class="w-16 h-16"><polygon points="30,4 37,22 56,22 41,34 46,53 30,42 14,53 19,34 4,22 23,22" fill="#fff" stroke="#7c3aed" stroke-width="3"/><line x1="30" y1="4" x2="30" y2="42" stroke="#7c3aed" stroke-width="3" stroke-dasharray="4,3"/></svg><span class="text-xs font-black">Hình B</span></div>
+                        </div>`,
+                        opts: ["Hình A (Hình vuông)", "Hình B (Ngôi sao)", "Cả hai đều bằng nhau", "Không có hình nào"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Dụng cụ đo lường",
+                        en: "Which object is used to measure the LENGTH of a book?",
+                        vi: "Dụng cụ nào dùng để đo CHIỀU DÀI của quyển sách?",
+                        visual: `<div class="flex gap-8 text-5xl"><span>⚖️</span><span>📏</span><span>🫗</span></div>`,
+                        opts: ["Cái cân ⚖️", "Thước kẻ 📏", "Ca đong nước 🫗", "Không dùng dụng cụ nào"],
+                        ans: 1
+                    },
+                    {
+                        skill: "Đọc số đo trên thước",
+                        en: "Look at the green ruler next to the wardrobe. What is its HEIGHT?",
+                        vi: "Bé nhìn thước đo màu xanh bên cạnh tủ. CHIỀU CAO của cái tủ là:",
+                        visual: `<div class="flex items-end gap-3"><div class="w-24 h-36 bg-amber-700 border-4 border-amber-900 rounded-lg flex flex-col items-center justify-center text-amber-100 font-black text-xs p-2"><span>🗄️</span><span class="mt-1">TỦ SÁCH</span></div><div class="w-10 h-36 bg-emerald-500 border-2 border-emerald-800 rounded flex flex-col justify-between items-center py-1 text-[10px] font-black text-white"><span>10</span><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></div></div>`,
+                        opts: ["7 cm", "8 cm", "9 cm", "10 cm"],
+                        ans: 3
+                    }
+                ]
+            }
+        };
+
+        /* =====================================================================
+           3. LOGIC CHẠY TEST, CHẤM ĐIỂM & TẠO BÁO CÁO
+           ===================================================================== */
+        let selectedLevel = 'prekA';
+        let currentIdx = 0;
+        let userAnswers = [];
+        let studentInfo = {};
+
+        function selectLevel(lvl) {
+            selectedLevel = lvl;
+            const btnA = document.getElementById('lvl-prekA');
+            const btnB = document.getElementById('lvl-prekB');
+            if (lvl === 'prekA') {
+                btnA.className = "border-4 border-orange-500 bg-orange-50 rounded-2xl p-4 text-left transition";
+                btnB.className = "border-4 border-slate-200 bg-white hover:bg-sky-50 rounded-2xl p-4 text-left transition";
+            } else {
+                btnB.className = "border-4 border-sky-500 bg-sky-50 rounded-2xl p-4 text-left transition";
+                btnA.className = "border-4 border-slate-200 bg-white hover:bg-orange-50 rounded-2xl p-4 text-left transition";
+            }
+            playSound('click');
+        }
+
+        function startTest() {
+            const name = document.getElementById('studentName').value.trim();
+            const birthYear = document.getElementById('studentBirthYear').value.trim();
+            const parentName = document.getElementById('parentName').value.trim();
+            const parentPhone = document.getElementById('parentPhone').value.trim();
+            const errBox = document.getElementById('formError');
+
+            if (!name || !birthYear || !parentName || !parentPhone) {
+                errBox.textContent = "⚠️ Vui lòng nhập đầy đủ Tên bé, Năm sinh, Tên Phụ huynh và Số điện thoại!";
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+
+            studentInfo = { name, birthYear, parentName, parentPhone, level: selectedLevel };
+            currentIdx = 0;
+            userAnswers = new Array(testData[selectedLevel].questions.length).fill(null);
+
+            unlockAudio();
+            playSound('click');
+
+            document.getElementById('introScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizLevelLabel').textContent = selectedLevel === 'prekA' ? 'TEST PreK A' : 'TEST PreK B';
+            document.getElementById('quizStudentLabel').textContent = `Bé: ${name} (${birthYear})`;
+            document.getElementById('qTotalText').textContent = testData[selectedLevel].questions.length;
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const qs = testData[selectedLevel].questions;
+            const q = qs[currentIdx];
+
+            document.getElementById('qIndexText').textContent = currentIdx + 1;
+            document.getElementById('progressBar').style.width = `${((currentIdx + 1) / qs.length) * 100}%`;
+            document.getElementById('qSkillBadge').textContent = q.skill;
+            document.getElementById('qTitleEn').textContent = `Câu ${currentIdx + 1}: ${q.en}`;
+            document.getElementById('qTitleVi').textContent = q.vi;
+            document.getElementById('qVisual').innerHTML = q.visual;
+
+            const optsDiv = document.getElementById('qOptions');
+            optsDiv.innerHTML = '';
+            q.opts.forEach((opt, i) => {
+                const isSelected = userAnswers[currentIdx] === i;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isSelected
+                    ? "opt-btn text-left bg-orange-500 text-white border-2 border-orange-600 rounded-2xl p-4 font-black text-sm sm:text-base shadow-md flex items-center gap-3"
+                    : "opt-btn text-left bg-white hover:bg-orange-50 text-slate-800 border-2 border-slate-200 rounded-2xl p-4 font-bold text-sm sm:text-base flex items-center gap-3";
+                btn.innerHTML = `<span class="w-7 h-7 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${isSelected ? 'bg-white text-orange-600' : 'bg-slate-100 text-slate-600'}">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+                btn.onclick = () => {
+                    playSound('click');
+                    userAnswers[currentIdx] = i;
+                    renderQuestion();
+                };
+                optsDiv.appendChild(btn);
+            });
+
+            document.getElementById('prevBtn').disabled = currentIdx === 0;
+            document.getElementById('prevBtn').classList.toggle('opacity-40', currentIdx === 0);
+
+            if (currentIdx === qs.length - 1) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('submitBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                playSound('click');
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const qs = testData[selectedLevel].questions;
+            if (currentIdx < qs.length - 1) {
+                currentIdx++;
+                playSound('click');
+                renderQuestion();
+            }
+        }
+
+        function finishTest() {
+            playSound('win');
+            const qs = testData[selectedLevel].questions;
+            let correctCount = 0;
+            const strengths = [];
+            const weaknesses = [];
+            let detailsHtml = '';
+
+            qs.forEach((q, i) => {
+                const isOk = userAnswers[i] === q.ans;
+                if (isOk) {
+                    correctCount++;
+                    if (!strengths.includes(q.skill)) strengths.push(q.skill);
+                } else {
+                    if (!weaknesses.includes(q.skill)) weaknesses.push(q.skill);
+                }
+
+                const chosenText = userAnswers[i] !== null ? q.opts[userAnswers[i]] : 'Chưa chọn';
+                detailsHtml += `
+                    <div class="p-3 rounded-xl border ${isOk ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} flex items-center justify-between gap-2">
+                        <div>
+                            <span class="font-black ${isOk ? 'text-emerald-700' : 'text-rose-700'}">${isOk ? '✅' : '❌'} Câu ${i + 1} (${q.skill}):</span>
+                            <span class="font-bold text-slate-700 ml-1">Bé chọn "${chosenText}"</span>
+                            ${!isOk ? `<div class="text-emerald-700 font-bold mt-0.5">→ Đáp án đúng: ${q.opts[q.ans]}</div>` : ''}
+                        </div>
+                    </div>`;
+            });
+
+            const score100 = Math.round((correctCount / qs.length) * 100);
+            let rank = '';
+            let comment = '';
+
+            if (score100 >= 90) {
+                rank = 'Xuất sắc';
+                comment = `Chúc mừng bé ${studentInfo.name}! Bé hoàn thành bài test rất xuất sắc, tiếp thu nhanh và tư duy tốt. Đề xuất: Phụ huynh có thể cho bé học tiếp chương trình nâng cao hơn (${selectedLevel === 'prekA' ? 'PreK B' : 'Tiền tiểu học / Grade K'}).`;
+            } else if (score100 >= 70) {
+                rank = 'Tốt';
+                comment = `Bé ${studentInfo.name} làm bài khá tốt, nắm vững phần lớn kiến thức nền tảng. Bé chỉ cần ôn luyện thêm một vài kỹ năng nhỏ bên dưới để thật vững vàng và tự tin hơn.`;
+            } else if (score100 >= 50) {
+                rank = 'Đạt';
+                comment = `Bé ${studentInfo.name} đã có những bước làm quen ban đầu rất đáng khen. Cô khuyến nghị bé nên tham gia lớp ${selectedLevel === 'prekA' ? 'PreK A' : 'PreK B'} để củng cố chắc các kỹ năng tư duy toán học và ngôn ngữ.`;
+            } else {
+                rank = 'Cần hỗ trợ';
+                comment = `Bé ${studentInfo.name} còn hơi bỡ ngỡ với các câu hỏi khảo sát. Ba mẹ đừng lo lắng nhé, ở độ tuổi này bé cần thêm thời gian tương tác trực quan qua trò chơi để phát triển nhận thức một cách tự nhiên.`;
+            }
+
+            // Đổ dữ liệu ra màn hình kết quả
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('resDate').textContent = `Ngày kiểm tra: ${new Date().toLocaleDateString('vi-VN')}`;
+            document.getElementById('resStudentName').textContent = studentInfo.name;
+            document.getElementById('resBirthYear').textContent = studentInfo.birthYear;
+            document.getElementById('resParentName').textContent = studentInfo.parentName;
+            document.getElementById('resParentPhone').textContent = studentInfo.parentPhone;
+            document.getElementById('resLevelName').textContent = testData[selectedLevel].name;
+
+            document.getElementById('resScore100').textContent = score100;
+            document.getElementById('resCorrectRatio').textContent = `${correctCount}/${qs.length}`;
+            document.getElementById('resRank').textContent = rank;
+            document.getElementById('resComment').textContent = comment;
+            document.getElementById('resStrengths').textContent = strengths.length ? strengths.join(', ') : 'Đang phát triển';
+            document.getElementById('resWeaknesses').textContent = weaknesses.length ? weaknesses.join(', ') : 'Không có (Làm đúng 100%)';
+            document.getElementById('resDetails').innerHTML = detailsHtml;
+
+            // Lưu text báo cáo để copy gửi Zalo
+            window._reportText =
+`🌟 BÁO CÁO KẾT QUẢ TEST ĐẦU VÀO (${selectedLevel === 'prekA' ? 'PreK A' : 'PreK B'})
+- Bé: ${studentInfo.name} (Năm sinh: ${studentInfo.birthYear})
+- Phụ huynh: ${studentInfo.parentName} - SĐT: ${studentInfo.parentPhone}
+- Ngày test: ${new Date().toLocaleDateString('vi-VN')}
+----------------------------
+📊 KẾT QUẢ: ${score100}/100 điểm (${correctCount}/${qs.length} câu đúng)
+🏅 Xếp loại: ${rank}
+✅ Điểm mạnh: ${strengths.length ? strengths.join(', ') : 'Đang phát triển'}
+💡 Cần rèn thêm: ${weaknesses.length ? weaknesses.join(', ') : 'Không có'}
+----------------------------
+📝 NHẬN XÉT: ${comment}`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyReportForParent() {
+            const temp = document.createElement('textarea');
+            temp.value = window._reportText || '';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function resetAll() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
